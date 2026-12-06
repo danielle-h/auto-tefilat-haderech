@@ -11,7 +11,6 @@ import 'package:tefilat_haderech/constants.dart';
 import 'package:tefilat_haderech/l10n/app_localizations.dart';
 import 'package:tefilat_haderech/model/app_model_notifier.dart';
 import 'package:tefilat_haderech/styles.dart';
-import 'package:uri_to_file/uri_to_file.dart';
 import 'package:url_launcher/link.dart';
 
 import 'widgets/app_dialog.dart';
@@ -98,21 +97,16 @@ class _SettingsPageState extends State<SettingsPage> {
                             //Choose new file and copy to app directory
                             SimpleDialogOption(
                               onPressed: () async {
-                                FilePickerResult? result = await FilePicker
-                                    .platform
-                                    .pickFiles(type: FileType.audio);
-                                if (result != null) {
-                                  PlatformFile file = result.files.first;
+                                PlatformFile? file = await FilePicker.pickFile(
+                                    type: FileType.audio);
+                                // On Android the picker copies the file into
+                                // the app cache, so it has a local path.
+                                if (file != null && file.path != null) {
                                   final directory =
                                       await getApplicationDocumentsDirectory();
-                                  //print("uri: ${file.identifier}");
-                                  File pickedFile =
-                                      await toFile(file.identifier!);
-                                  //print("picked file: ${pickedFile.path}");
-                                  File cachedFile = await pickedFile.copy(
+                                  await File(file.path!).copy(
                                       "${directory.path}${Platform.pathSeparator}custom.mp3");
 
-                                  //print("files: ${file.name} ${cachedFile.path}");
                                   appModel.updateFilename(file.name);
                                   if (mounted) {
                                     Navigator.pop(context, file.name);

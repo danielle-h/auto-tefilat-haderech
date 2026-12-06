@@ -10,10 +10,13 @@
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
   <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+  <!-- Not needed: the audio file is chosen with the system picker. The alarm package declares it, so remove it. -->
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove"/>
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
 <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"  />
-<uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+<!-- Google Play allows USE_EXACT_ALARM only for alarm-clock and calendar apps. The alarm package
+     declares it, so remove it and rely on SCHEDULE_EXACT_ALARM, which the user grants. -->
+<uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />
 <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove" />
 
 

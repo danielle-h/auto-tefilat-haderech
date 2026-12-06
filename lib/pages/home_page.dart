@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tefilat_haderech/l10n/app_localizations.dart';
 import 'package:tefilat_haderech/model/app_model_notifier.dart';
 import 'package:tefilat_haderech/pages/alarm_params_page.dart';
@@ -146,8 +147,20 @@ class _HomePageState extends State<HomePage>
   }
 
   //check for existing alarms
+  // Counts checks, so an older check that finishes late (e.g. the one run on
+  // resume while an alarm is being set) can't overwrite a newer result.
+  int _alarmCheck = 0;
+
   Future<void> checkForAlarms() async {
+    final check = ++_alarmCheck;
+    // The alarm package reloads its stored alarms without waiting whenever the
+    // app returns to the foreground (e.g. from the permission screen), which
+    // can hide an alarm that was just saved. Reload first to read what's saved.
+    await (await SharedPreferences.getInstance()).reload();
     AlarmSettings? previousAlarm = await Alarm.getAlarm(Constants.alarmId);
+    if (check != _alarmCheck || !mounted) {
+      return;
+    }
     //print("previous alarm: $previousAlarm");
     if (previousAlarm != null &&
         previousAlarm.dateTime
@@ -234,205 +247,214 @@ class _HomePageState extends State<HomePage>
           ),
         ],
       ),
-      body: Column(
-        children: <Widget>[
-          Expanded(
-            child: SingleChildScrollView(
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                child: AnimatedTile(
-                  animation: animation,
-                  slide: slide[1],
-                  child: Directionality(
-                    textDirection: TextDirection.rtl,
-                    child: Text(
-                      prayerParameters.returnToday == ReturnToday.returnToday
-                          ? ashkenaz_returnToday
-                          : ashkenaz_notReturnToday,
-                      style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
+      // Android 16 always draws edge to edge: keep the buttons clear of
+      // the navigation bar and display cutouts (the AppBar covers the top).
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: <Widget>[
+            Expanded(
+              child: SingleChildScrollView(
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  child: AnimatedTile(
+                    animation: animation,
+                    slide: slide[1],
+                    child: Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: Text(
+                        prayerParameters.returnToday == ReturnToday.returnToday
+                            ? ashkenaz_returnToday
+                            : ashkenaz_notReturnToday,
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-          // ),
-          AnimatedTile(
-            animation: animation,
-            slide: slide[2],
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Text(
-                  "${AppLocalizations.of(context)!.return_today}?",
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
+            // ),
+            AnimatedTile(
+              animation: animation,
+              slide: slide[2],
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Text(
+                    "${AppLocalizations.of(context)!.return_today}?",
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                SizedBox(
-                  width: 10,
-                ),
-                Switch(
-                    value:
-                        prayerParameters.returnToday == ReturnToday.returnToday,
-                    onChanged: (value) async {
-                      setState(() {
-                        if (value) {
-                          prayerParameters.returnToday =
-                              ReturnToday.returnToday;
-                        } else {
-                          prayerParameters.returnToday =
-                              ReturnToday.notReturnToday;
-                        }
-                      });
-                    }),
-              ],
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Switch(
+                      value: prayerParameters.returnToday ==
+                          ReturnToday.returnToday,
+                      onChanged: (value) async {
+                        setState(() {
+                          if (value) {
+                            prayerParameters.returnToday =
+                                ReturnToday.returnToday;
+                          } else {
+                            prayerParameters.returnToday =
+                                ReturnToday.notReturnToday;
+                          }
+                        });
+                      }),
+                ],
+              ),
             ),
-          ),
-          Container(
-            padding: EdgeInsets.all(16),
-            width: double.infinity,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                StreamBuilder(
-                    stream: audioService.player.playerStateStream,
-                    builder: (context, asyncSnapshot) {
-                      final playerState = asyncSnapshot.data;
-                      final isPlaying = playerState?.playing ?? false;
-                      return ElevatedButton(
-                        onPressed: () {
-                          //print("onpressed: ${appModel.getVoice()}");
-                          isPlaying ? stop() : readAloud(appModel.getVoice());
-                        },
-                        style: isPlaying
-                            ? ElevatedButton.styleFrom(
-                                backgroundColor:
-                                    Theme.of(context).colorScheme.secondary,
-                                foregroundColor:
-                                    Theme.of(context).colorScheme.onSecondary)
-                            : ElevatedButton.styleFrom(),
-                        child: isPlaying
-                            ? Text(AppLocalizations.of(context)!.stop)
-                            : Text(AppLocalizations.of(context)!.play_now),
-                      );
-                    }),
-                alarmExists
-                    ? ElevatedButton(
-                        onPressed: () async {
-                          bool success = await Alarm.stop(Constants.alarmId);
-                          if (success) {
-                            setState(() {
-                              alarmExists = false;
-                            });
-                          }
-                          if (mounted) {
-                            if (success) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content: Text(AppLocalizations.of(
-                                              context)!
-                                          .recitation_canceled_successfully)));
-                            } else {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content: Text(
-                                          AppLocalizations.of(context)!
-                                              .recitation_canceled_fail)));
-                            }
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                            backgroundColor:
-                                Theme.of(context).colorScheme.error,
-                            foregroundColor:
-                                Theme.of(context).colorScheme.onError),
-                        child: Text(
-                            AppLocalizations.of(context)!.cancel_recitation),
-                      )
-                    : ElevatedButton(
-                        onPressed: () async {
-                          PrayerParameters? parameters = await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => AlarmParametersPage(
-                                      parameters:
-                                          appModel.getPrayerParameters())));
-                          startAnimation();
-                          if (parameters == null) {
-                            if (mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content: Text(
-                                          AppLocalizations.of(context)!
-                                              .recitation_not_set)));
-                            }
-                            return;
-                          }
-                          print(parameters);
-                          appModel.updatePrayerParameters(parameters);
-                          String filename =
-                              "${parameters.prayerType.name}-${parameters.voiceType.name}-${parameters.returnToday.name}.mp3";
-                          if (context.mounted) {
-                            final alarmSettings = AlarmSettings(
-                              warningNotificationOnKill: true,
-                              id: Constants.alarmId,
-                              androidFullScreenIntent: false,
-                              dateTime: DateTime.now().add(parameters.time),
-                              assetAudioPath:
-                                  parameters.voiceType == VoiceType.custom
-                                      ? Constants.customFilePath
-                                      : '${Constants.assetPath}$filename',
-                              loopAudio: false,
-                              vibrate: false,
-                              volumeSettings: VolumeSettings.fixed(
-                                volume: parameters.volume,
-                                volumeEnforced: false,
-                              ),
-                              notificationSettings: NotificationSettings(
-                                title: AppLocalizations.of(context)!
-                                    .notification_title,
-                                body: AppLocalizations.of(context)!
-                                    .notification_body,
-                                stopButton: 'Stop',
-                                icon: 'notification_icon',
-                                // icon and iconColor optional
-                              ),
-                            );
-                            //verify permissions
-                            bool gotPermission =
-                                await checkAndroidScheduleExactAlarmPermission();
-                            print("got permission: $gotPermission");
-                            if (!context.mounted) {
-                              return;
-                            }
-                            if (!gotPermission) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content: Text(
-                                          AppLocalizations.of(context)!
-                                              .no_permission)));
-                              return;
-                            }
-                            bool success =
-                                await Alarm.set(alarmSettings: alarmSettings);
+            Container(
+              padding: EdgeInsets.all(16),
+              width: double.infinity,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  StreamBuilder(
+                      stream: audioService.player.playerStateStream,
+                      builder: (context, asyncSnapshot) {
+                        final playerState = asyncSnapshot.data;
+                        final isPlaying = playerState?.playing ?? false;
+                        return ElevatedButton(
+                          onPressed: () {
+                            //print("onpressed: ${appModel.getVoice()}");
+                            isPlaying ? stop() : readAloud(appModel.getVoice());
+                          },
+                          style: isPlaying
+                              ? ElevatedButton.styleFrom(
+                                  backgroundColor:
+                                      Theme.of(context).colorScheme.secondary,
+                                  foregroundColor:
+                                      Theme.of(context).colorScheme.onSecondary)
+                              : ElevatedButton.styleFrom(),
+                          child: isPlaying
+                              ? Text(AppLocalizations.of(context)!.stop)
+                              : Text(AppLocalizations.of(context)!.play_now),
+                        );
+                      }),
+                  alarmExists
+                      ? ElevatedButton(
+                          onPressed: () async {
+                            bool success = await Alarm.stop(Constants.alarmId);
                             if (success) {
                               setState(() {
-                                alarmExists = true;
+                                alarmExists = false;
                               });
                             }
-                          }
-                        },
-                        child: Text(AppLocalizations.of(context)!.recite_later),
-                      ),
-              ],
+                            if (mounted) {
+                              if (success) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                        content: Text(AppLocalizations.of(
+                                                context)!
+                                            .recitation_canceled_successfully)));
+                              } else {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                        content: Text(
+                                            AppLocalizations.of(context)!
+                                                .recitation_canceled_fail)));
+                              }
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor:
+                                  Theme.of(context).colorScheme.error,
+                              foregroundColor:
+                                  Theme.of(context).colorScheme.onError),
+                          child: Text(
+                              AppLocalizations.of(context)!.cancel_recitation),
+                        )
+                      : ElevatedButton(
+                          onPressed: () async {
+                            PrayerParameters? parameters = await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => AlarmParametersPage(
+                                        parameters:
+                                            appModel.getPrayerParameters())));
+                            startAnimation();
+                            if (parameters == null) {
+                              if (mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                        content: Text(
+                                            AppLocalizations.of(context)!
+                                                .recitation_not_set)));
+                              }
+                              return;
+                            }
+                            print(parameters);
+                            appModel.updatePrayerParameters(parameters);
+                            String filename =
+                                "${parameters.prayerType.name}-${parameters.voiceType.name}-${parameters.returnToday.name}.mp3";
+                            if (context.mounted) {
+                              final alarmSettings = AlarmSettings(
+                                warningNotificationOnKill: true,
+                                id: Constants.alarmId,
+                                androidFullScreenIntent: false,
+                                dateTime: DateTime.now().add(parameters.time),
+                                assetAudioPath:
+                                    parameters.voiceType == VoiceType.custom
+                                        ? Constants.customFilePath
+                                        : '${Constants.assetPath}$filename',
+                                loopAudio: false,
+                                vibrate: false,
+                                volumeSettings: VolumeSettings.fixed(
+                                  volume: parameters.volume,
+                                  volumeEnforced: false,
+                                ),
+                                notificationSettings: NotificationSettings(
+                                  title: AppLocalizations.of(context)!
+                                      .notification_title,
+                                  body: AppLocalizations.of(context)!
+                                      .notification_body,
+                                  stopButton: 'Stop',
+                                  icon: 'notification_icon',
+                                  // icon and iconColor optional
+                                ),
+                              );
+                              //verify permissions
+                              bool gotPermission =
+                                  await checkAndroidScheduleExactAlarmPermission();
+                              print("got permission: $gotPermission");
+                              if (!context.mounted) {
+                                return;
+                              }
+                              if (!gotPermission) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                        content: Text(
+                                            AppLocalizations.of(context)!
+                                                .no_permission)));
+                                return;
+                              }
+                              // Work out the time only now: the user may have
+                              // spent minutes in Android's permission screen,
+                              // and the recitation must never come early.
+                              bool success = await Alarm.set(
+                                  alarmSettings: alarmSettings.copyWith(
+                                      dateTime:
+                                          DateTime.now().add(parameters.time)));
+                              if (success) {
+                                await checkForAlarms();
+                              }
+                            }
+                          },
+                          child:
+                              Text(AppLocalizations.of(context)!.recite_later),
+                        ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
