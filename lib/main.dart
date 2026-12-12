@@ -11,10 +11,9 @@ import 'pages/home_page.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Alarm.init();
-  // Enter fullscreen immersive mode
-  SystemChrome.setEnabledSystemUIMode(
-    SystemUiMode.immersiveSticky,
-  );
+  // Show the status bar (clock, battery) and draw behind it, as Android 15+
+  // does anyway. Full-screen mode left an empty strip at the top.
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   runApp(ChangeNotifierProvider(
       create: (context) => AppModelProvider(), child: const MyApp()));
 }

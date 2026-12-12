@@ -67,10 +67,11 @@ android {
    }
    buildTypes {
        release {
-           // Enables code shrinking, obfuscation, and optimization
-            minifyEnabled false
-            // Uses ProGuard or R8 for minification
-            shrinkResources false
+            // R8 removes unused library code (most of the app's Java/Kotlin
+            // code). Obfuscation is turned off in proguard-rules.pro.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.release
        }
    }

@@ -374,6 +374,30 @@ abstract class AppLocalizations {
   /// **'Contact me'**
   String get contact_me;
 
+  /// No description provided for @contact_support.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact & support'**
+  String get contact_support;
+
+  /// No description provided for @my_website_title.
+  ///
+  /// In en, this message translates to:
+  /// **'My website'**
+  String get my_website_title;
+
+  /// No description provided for @update_downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is ready'**
+  String get update_downloaded;
+
+  /// No description provided for @restart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get restart;
+
   /// No description provided for @no_notification_permission.
   ///
   /// In en, this message translates to:

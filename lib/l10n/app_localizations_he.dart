@@ -151,6 +151,18 @@ class AppLocalizationsHe extends AppLocalizations {
   String get contact_me => 'צרו קשר';
 
   @override
+  String get contact_support => 'יצירת קשר ותמיכה';
+
+  @override
+  String get my_website_title => 'האתר שלי';
+
+  @override
+  String get update_downloaded => 'גרסה חדשה מוכנה';
+
+  @override
+  String get restart => 'הפעלה מחדש';
+
+  @override
   String get no_notification_permission =>
       'לא תוצג התראה כאשר התפילה תיאמר. ניתן להפעיל הרשאות מאוחר יותר דרך ההגדרות.';
 }

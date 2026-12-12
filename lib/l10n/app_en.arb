@@ -58,5 +58,9 @@
   "rate_app": "Rate and review in the app store",
   "app_contact": "Questions? Problems? Suggestions?",
   "contact_me": "Contact me",
+  "contact_support": "Contact & support",
+  "my_website_title": "My website",
+  "update_downloaded": "A new version is ready",
+  "restart": "Restart",
   "no_notification_permission": "No notification will be shown when prayer is recited. You can enable permissions later in Settings."
 }

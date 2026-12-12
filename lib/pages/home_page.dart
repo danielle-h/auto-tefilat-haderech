@@ -12,7 +12,9 @@ import 'package:tefilat_haderech/model/app_model_notifier.dart';
 import 'package:tefilat_haderech/pages/alarm_params_page.dart';
 import 'package:tefilat_haderech/model/prayer_parameters.dart';
 import 'package:tefilat_haderech/pages/settings_page.dart';
+import 'package:tefilat_haderech/services/app_updates.dart';
 import 'package:tefilat_haderech/services/audio_service_singleton.dart';
+import 'package:tefilat_haderech/services/review_prompt.dart';
 
 import '../constants.dart';
 import 'widgets/animated_tile.dart';
@@ -52,6 +54,21 @@ class _HomePageState extends State<HomePage>
   final String ashkenaz_notReturnToday =
       "יְהִי רָצוֹן מִלְּפָנֶיךָ ה' אֱלֹהֵנוּ וֵאֱלֹהֵי אֲבוֹתֵינוּ, שֶׁתּוֹלִיכֵנוּ לְשָׁלוֹם וְתַצְעִידֵנוּ לְשָׁלוֹם, וְתִסְמְכֵנוּ לְשָׁלוֹם, וְתַנְחֵנוּ אֶל מְחוֹז חֶפְצֵנוּ לְחַיִּים וְלְשִּׂמְחָה ולְשָּׁלוֹם. וְתַצִּילֵנוּ מִכַּף כׇּל אוֹיֵב וְאוֹרֵב בַּדֶּרֶךְ וּמִכׇּל מִינֵי פֻּרְעָנֻיּוֹת הַמִּתְרַגְּשׁוֹת לָבוֹא לָעוֹלָם, וְתִשְׁלַח בְּרָכָה בְּמַעֲשֵׂה יָדֵינוּ. וְתִתְנְנוֹ לְחֵן וּלְחֶסֶד וּלְרַחֲמִים בְּעֵינֶיךָ וּבְעֵינֵי כׇּל רוֹאֵינוּ, וְתִשְׁמַע קוֹל תַּחֲנוּנֵינוּ. כִּי אֵל שׁוֹמֵעַ תְּפִלָּה וְתַחֲנוּן אַתָּה. בָּרוּךְ אַתָּה ה' שׁוֹמֵעַ תְּפִלָּה.";
 
+  // Said only when returning today: shown in a different colour (#5).
+  static const String returnWords = "וְתַחְזִירֵנוּ לְשָׁלוֹם";
+
+  TextSpan _highlighted(String text, String words, Color color) {
+    final start = text.indexOf(words);
+    if (start < 0) {
+      return TextSpan(text: text);
+    }
+    return TextSpan(children: [
+      TextSpan(text: text.substring(0, start)),
+      TextSpan(text: words, style: TextStyle(color: color)),
+      TextSpan(text: text.substring(start + words.length)),
+    ]);
+  }
+
   @override
   void initState() {
     //init model
@@ -72,15 +89,25 @@ class _HomePageState extends State<HomePage>
     //check alarms on resume
     WidgetsBinding.instance.addObserver(this);
     //alarms
-    subscription = Alarm.ringing.listen((event) {
-      //cancel notification and reset home page in two minute
-      //print("alarm: $event");
-      Future.delayed(Duration(minutes: 2), () async {
-        //print("delayed");
-        await checkForAlarms();
-      });
+    subscription = Alarm.ringing.listen((ringing) {
+      if (ringing.containsId(Constants.alarmId)) {
+        // The alarm package removes the alarm when the recitation ends but
+        // doesn't tell us, so check every few seconds until it's gone.
+        _ringingCheck?.cancel();
+        _ringingCheck = Timer.periodic(const Duration(seconds: 5), (_) async {
+          await checkForAlarms();
+          if (!alarmExists) {
+            _ringingCheck?.cancel();
+          }
+        });
+      } else {
+        // Stopped from the notification or the app.
+        checkForAlarms();
+      }
     });
   }
+
+  Timer? _ringingCheck;
 
   Future<bool> checkAndroidScheduleExactAlarmPermission() async {
     final status = await Permission.scheduleExactAlarm.status;
@@ -143,7 +170,44 @@ class _HomePageState extends State<HomePage>
     //     });
     //   }
     // });
+    // Count "Recite now" played to the end, for the rating request.
+    _playerSubscription =
+        audioService.player.processingStateStream.listen((state) {
+      if (state == ProcessingState.completed) {
+        ReviewPrompt.playedNow();
+      }
+    });
     await checkForAlarms();
+    await _calmMomentChecks();
+    AppUpdates.check(onDownloaded: _offerRestart);
+  }
+
+  StreamSubscription<ProcessingState>? _playerSubscription;
+
+  // True while the user is setting a recitation (including Android's
+  // permission screen), so nothing pops up in the middle of it.
+  bool _settingRecitation = false;
+
+  // Ask for a rating only at a calm moment: see ReviewPrompt.
+  Future<void> _calmMomentChecks() async {
+    if (_settingRecitation || audioService.player.playing) {
+      return;
+    }
+    await ReviewPrompt.appOpened(recitationScheduled: alarmExists);
+  }
+
+  void _offerRestart() {
+    if (!mounted) {
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(AppLocalizations.of(context)!.update_downloaded),
+      duration: const Duration(days: 1),
+      action: SnackBarAction(
+        label: AppLocalizations.of(context)!.restart,
+        onPressed: AppUpdates.install,
+      ),
+    ));
   }
 
   //check for existing alarms
@@ -158,11 +222,14 @@ class _HomePageState extends State<HomePage>
     // can hide an alarm that was just saved. Reload first to read what's saved.
     await (await SharedPreferences.getInstance()).reload();
     AlarmSettings? previousAlarm = await Alarm.getAlarm(Constants.alarmId);
+    // Never cut off a recitation that is still playing.
+    final ringing = await Alarm.isRinging(Constants.alarmId);
     if (check != _alarmCheck || !mounted) {
       return;
     }
     //print("previous alarm: $previousAlarm");
     if (previousAlarm != null &&
+        !ringing &&
         previousAlarm.dateTime
             .isBefore(DateTime.now().subtract(const Duration(minutes: 1)))) {
       //might be playing now
@@ -216,6 +283,8 @@ class _HomePageState extends State<HomePage>
     audioService.dispose();
     WidgetsBinding.instance.removeObserver(this);
     subscription.cancel();
+    _ringingCheck?.cancel();
+    _playerSubscription?.cancel();
     super.dispose();
   }
 
@@ -224,6 +293,7 @@ class _HomePageState extends State<HomePage>
     if (state == AppLifecycleState.resumed) {
       //print("state: resumed");
       await checkForAlarms();
+      await _calmMomentChecks();
     }
     super.didChangeAppLifecycleState(state);
   }
@@ -262,10 +332,11 @@ class _HomePageState extends State<HomePage>
                     slide: slide[1],
                     child: Directionality(
                       textDirection: TextDirection.rtl,
-                      child: Text(
+                      child: Text.rich(
                         prayerParameters.returnToday == ReturnToday.returnToday
-                            ? ashkenaz_returnToday
-                            : ashkenaz_notReturnToday,
+                            ? _highlighted(ashkenaz_returnToday, returnWords,
+                                Theme.of(context).colorScheme.primary)
+                            : TextSpan(text: ashkenaz_notReturnToday),
                         style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -343,6 +414,7 @@ class _HomePageState extends State<HomePage>
                           onPressed: () async {
                             bool success = await Alarm.stop(Constants.alarmId);
                             if (success) {
+                              ReviewPrompt.cancelled();
                               setState(() {
                                 alarmExists = false;
                               });
@@ -373,78 +445,88 @@ class _HomePageState extends State<HomePage>
                         )
                       : ElevatedButton(
                           onPressed: () async {
-                            PrayerParameters? parameters = await Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => AlarmParametersPage(
-                                        parameters:
-                                            appModel.getPrayerParameters())));
-                            startAnimation();
-                            if (parameters == null) {
-                              if (mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                        content: Text(
-                                            AppLocalizations.of(context)!
-                                                .recitation_not_set)));
-                              }
-                              return;
-                            }
-                            print(parameters);
-                            appModel.updatePrayerParameters(parameters);
-                            String filename =
-                                "${parameters.prayerType.name}-${parameters.voiceType.name}-${parameters.returnToday.name}.mp3";
-                            if (context.mounted) {
-                              final alarmSettings = AlarmSettings(
-                                warningNotificationOnKill: true,
-                                id: Constants.alarmId,
-                                androidFullScreenIntent: false,
-                                dateTime: DateTime.now().add(parameters.time),
-                                assetAudioPath:
-                                    parameters.voiceType == VoiceType.custom
-                                        ? Constants.customFilePath
-                                        : '${Constants.assetPath}$filename',
-                                loopAudio: false,
-                                vibrate: false,
-                                volumeSettings: VolumeSettings.fixed(
-                                  volume: parameters.volume,
-                                  volumeEnforced: false,
-                                ),
-                                notificationSettings: NotificationSettings(
-                                  title: AppLocalizations.of(context)!
-                                      .notification_title,
-                                  body: AppLocalizations.of(context)!
-                                      .notification_body,
-                                  stopButton: 'Stop',
-                                  icon: 'notification_icon',
-                                  // icon and iconColor optional
-                                ),
-                              );
-                              //verify permissions
-                              bool gotPermission =
-                                  await checkAndroidScheduleExactAlarmPermission();
-                              print("got permission: $gotPermission");
-                              if (!context.mounted) {
+                            _settingRecitation = true;
+                            try {
+                              PrayerParameters? parameters =
+                                  await Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) =>
+                                              AlarmParametersPage(
+                                                  parameters: appModel
+                                                      .getPrayerParameters())));
+                              startAnimation();
+                              if (parameters == null) {
+                                if (mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                          content: Text(
+                                              AppLocalizations.of(context)!
+                                                  .recitation_not_set)));
+                                }
                                 return;
                               }
-                              if (!gotPermission) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                        content: Text(
-                                            AppLocalizations.of(context)!
-                                                .no_permission)));
-                                return;
+                              print(parameters);
+                              appModel.updatePrayerParameters(parameters);
+                              String filename =
+                                  "${parameters.prayerType.name}-${parameters.voiceType.name}-${parameters.returnToday.name}.mp3";
+                              if (context.mounted) {
+                                final alarmSettings = AlarmSettings(
+                                  warningNotificationOnKill: true,
+                                  id: Constants.alarmId,
+                                  androidFullScreenIntent: false,
+                                  dateTime: DateTime.now().add(parameters.time),
+                                  assetAudioPath:
+                                      parameters.voiceType == VoiceType.custom
+                                          ? Constants.customFilePath
+                                          : '${Constants.assetPath}$filename',
+                                  loopAudio: false,
+                                  vibrate: false,
+                                  volumeSettings: VolumeSettings.fixed(
+                                    volume: parameters.volume,
+                                    volumeEnforced: false,
+                                  ),
+                                  notificationSettings: NotificationSettings(
+                                    title: AppLocalizations.of(context)!
+                                        .notification_title,
+                                    body: AppLocalizations.of(context)!
+                                        .notification_body,
+                                    stopButton:
+                                        AppLocalizations.of(context)!.stop,
+                                    icon: 'notification_icon',
+                                    // icon and iconColor optional
+                                  ),
+                                );
+                                //verify permissions
+                                bool gotPermission =
+                                    await checkAndroidScheduleExactAlarmPermission();
+                                print("got permission: $gotPermission");
+                                if (!context.mounted) {
+                                  return;
+                                }
+                                if (!gotPermission) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                          content: Text(
+                                              AppLocalizations.of(context)!
+                                                  .no_permission)));
+                                  return;
+                                }
+                                // Work out the time only now: the user may have
+                                // spent minutes in Android's permission screen,
+                                // and the recitation must never come early.
+                                final alarmTime =
+                                    DateTime.now().add(parameters.time);
+                                bool success = await Alarm.set(
+                                    alarmSettings: alarmSettings.copyWith(
+                                        dateTime: alarmTime));
+                                if (success) {
+                                  await ReviewPrompt.scheduled(alarmTime);
+                                  await checkForAlarms();
+                                }
                               }
-                              // Work out the time only now: the user may have
-                              // spent minutes in Android's permission screen,
-                              // and the recitation must never come early.
-                              bool success = await Alarm.set(
-                                  alarmSettings: alarmSettings.copyWith(
-                                      dateTime:
-                                          DateTime.now().add(parameters.time)));
-                              if (success) {
-                                await checkForAlarms();
-                              }
+                            } finally {
+                              _settingRecitation = false;
                             }
                           },
                           child:

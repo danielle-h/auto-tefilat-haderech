@@ -154,6 +154,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contact_me => 'Contact me';
 
   @override
+  String get contact_support => 'Contact & support';
+
+  @override
+  String get my_website_title => 'My website';
+
+  @override
+  String get update_downloaded => 'A new version is ready';
+
+  @override
+  String get restart => 'Restart';
+
+  @override
   String get no_notification_permission =>
       'No notification will be shown when prayer is recited. You can enable permissions later in Settings.';
 }

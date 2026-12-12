@@ -17,6 +17,12 @@ class Constants {
   static const String customFilePath =
       "/data/user/0/com.honeystone.tefilat_haderech/app_flutter/custom.mp3";
   static const String assetPath = "assets/sounds/";
+  //links
+  static const String codeUrl =
+      "https://github.com/danielle-h/auto-tefilat-haderech";
+  static const String contactEmail = "danielle@honey-and-stone.com";
+  static const String websiteUrl = "https://honey-and-stone.com/";
+  static const String coffeeUrl = "https://www.buymeacoffee.com/369wkrttu6";
 
   static String prayerParameters = "prayerParameters";
 }
