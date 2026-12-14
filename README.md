@@ -21,7 +21,7 @@ Automatic Tefilat haderech reader. Reads aloud your preferred prayer, at the tim
 
 
 ## Limitations
- - Currently only supports English and Hebrew. If you want the interface in an additional language please open an issue or [contact me](https://danielle-honig.com/contact/).
+ - Currently only supports English and Hebrew. If you want the interface in an additional language please open an issue or [contact me](mailto:danielle@honey-and-stone.com).
  - Built in recitations are in Ashkenaz.
 
 ## Code explanations and tutorials

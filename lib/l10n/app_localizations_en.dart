@@ -123,9 +123,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get app_website => 'Check out more apps, games and info on my site:';
 
   @override
-  String get my_website => 'danielle-honig.com';
-
-  @override
   String get app_coffee =>
       'If you found it useful you are welcome to buy me a hot chocolate';
 

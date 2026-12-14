@@ -121,9 +121,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get app_website => 'עוד דברים מעניינים:';
 
   @override
-  String get my_website => 'אתר שלי';
-
-  @override
   String get app_coffee => 'אהבתם?';
 
   @override

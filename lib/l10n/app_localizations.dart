@@ -314,12 +314,6 @@ abstract class AppLocalizations {
   /// **'Check out more apps, games and info on my site:'**
   String get app_website;
 
-  /// No description provided for @my_website.
-  ///
-  /// In en, this message translates to:
-  /// **'danielle-honig.com'**
-  String get my_website;
-
   /// No description provided for @app_coffee.
   ///
   /// In en, this message translates to:
