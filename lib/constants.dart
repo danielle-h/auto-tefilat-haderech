@@ -23,6 +23,8 @@ class Constants {
   static const String contactEmail = "danielle@honey-and-stone.com";
   static const String websiteUrl = "https://honey-and-stone.com/";
   static const String coffeeUrl = "https://www.buymeacoffee.com/369wkrttu6";
+  static const String feedbackFormEn = "https://forms.gle/wS58xQxBBLLSxdxYA";
+  static const String feedbackFormHe = "https://forms.gle/HrARvKDBNCMfKbrZ9";
 
   static String prayerParameters = "prayerParameters";
 }

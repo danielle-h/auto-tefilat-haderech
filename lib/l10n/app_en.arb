@@ -62,5 +62,8 @@
   "my_website_title": "My website",
   "update_downloaded": "A new version is ready",
   "restart": "Restart",
+  "feedback_banner": "Help improve the app: a one-minute questionnaire",
+  "feedback_open": "Open",
+  "feedback_dismiss": "No thanks",
   "no_notification_permission": "No notification will be shown when prayer is recited. You can enable permissions later in Settings."
 }

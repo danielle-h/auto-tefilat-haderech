@@ -398,6 +398,24 @@ abstract class AppLocalizations {
   /// **'Restart'**
   String get restart;
 
+  /// No description provided for @feedback_banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Help improve the app: a one-minute questionnaire'**
+  String get feedback_banner;
+
+  /// No description provided for @feedback_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get feedback_open;
+
+  /// No description provided for @feedback_dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'No thanks'**
+  String get feedback_dismiss;
+
   /// No description provided for @no_notification_permission.
   ///
   /// In en, this message translates to:

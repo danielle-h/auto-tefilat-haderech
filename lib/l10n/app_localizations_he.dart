@@ -163,6 +163,15 @@ class AppLocalizationsHe extends AppLocalizations {
   String get restart => 'הפעלה מחדש';
 
   @override
+  String get feedback_banner => 'עזרו לשפר את האפליקציה: שאלון של דקה';
+
+  @override
+  String get feedback_open => 'לשאלון';
+
+  @override
+  String get feedback_dismiss => 'לא תודה';
+
+  @override
   String get no_notification_permission =>
       'לא תוצג התראה כאשר התפילה תיאמר. ניתן להפעיל הרשאות מאוחר יותר דרך ההגדרות.';
 }

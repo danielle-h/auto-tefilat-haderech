@@ -15,6 +15,7 @@ import 'package:tefilat_haderech/pages/settings_page.dart';
 import 'package:tefilat_haderech/services/app_updates.dart';
 import 'package:tefilat_haderech/services/audio_service_singleton.dart';
 import 'package:tefilat_haderech/services/review_prompt.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../constants.dart';
 import 'widgets/animated_tile.dart';
@@ -188,12 +189,46 @@ class _HomePageState extends State<HomePage>
   // permission screen), so nothing pops up in the middle of it.
   bool _settingRecitation = false;
 
-  // Ask for a rating only at a calm moment: see ReviewPrompt.
+  // Ask for feedback or a rating only at a calm moment: see ReviewPrompt.
   Future<void> _calmMomentChecks() async {
-    if (_settingRecitation || audioService.player.playing) {
+    if (_settingRecitation || audioService.player.playing || _feedbackShown) {
       return;
     }
-    await ReviewPrompt.appOpened(recitationScheduled: alarmExists);
+    final moment =
+        await ReviewPrompt.appOpened(recitationScheduled: alarmExists);
+    if (moment == CalmMoment.feedback && mounted) {
+      _showFeedbackBanner();
+    }
+  }
+
+  bool _feedbackShown = false;
+
+  // One-time banner asking for feedback through a short form (#18).
+  void _showFeedbackBanner() {
+    final texts = AppLocalizations.of(context)!;
+    final url = Localizations.localeOf(context).languageCode == "he"
+        ? Constants.feedbackFormHe
+        : Constants.feedbackFormEn;
+    void close() {
+      ReviewPrompt.feedbackDone();
+      ScaffoldMessenger.of(context).hideCurrentMaterialBanner();
+    }
+
+    _feedbackShown = true;
+    ScaffoldMessenger.of(context).showMaterialBanner(MaterialBanner(
+      leading: const Icon(Icons.feedback_outlined),
+      content: Text(texts.feedback_banner),
+      actions: [
+        TextButton(onPressed: close, child: Text(texts.feedback_dismiss)),
+        TextButton(
+          onPressed: () {
+            close();
+            launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
+          },
+          child: Text(texts.feedback_open),
+        ),
+      ],
+    ));
   }
 
   void _offerRestart() {

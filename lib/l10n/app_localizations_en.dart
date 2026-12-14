@@ -166,6 +166,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restart => 'Restart';
 
   @override
+  String get feedback_banner =>
+      'Help improve the app: a one-minute questionnaire';
+
+  @override
+  String get feedback_open => 'Open';
+
+  @override
+  String get feedback_dismiss => 'No thanks';
+
+  @override
   String get no_notification_permission =>
       'No notification will be shown when prayer is recited. You can enable permissions later in Settings.';
 }

@@ -63,5 +63,8 @@
   "my_website_title": "האתר שלי",
   "update_downloaded": "גרסה חדשה מוכנה",
   "restart": "הפעלה מחדש",
+  "feedback_banner": "עזרו לשפר את האפליקציה: שאלון של דקה",
+  "feedback_open": "לשאלון",
+  "feedback_dismiss": "לא תודה",
   "no_notification_permission": "לא תוצג התראה כאשר התפילה תיאמר. ניתן להפעיל הרשאות מאוחר יותר דרך ההגדרות."
 }
