@@ -65,5 +65,7 @@
   "feedback_banner": "עזרו לשפר את האפליקציה: שאלון של דקה",
   "feedback_open": "לשאלון",
   "feedback_dismiss": "לא תודה",
+  "feedback_title": "משוב והצטרפות לבודקים",
+  "feedback_value": "שאלון של דקה",
   "no_notification_permission": "לא תוצג התראה כאשר התפילה תיאמר. ניתן להפעיל הרשאות מאוחר יותר דרך ההגדרות."
 }

@@ -410,6 +410,18 @@ abstract class AppLocalizations {
   /// **'No thanks'**
   String get feedback_dismiss;
 
+  /// No description provided for @feedback_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback and beta testing'**
+  String get feedback_title;
+
+  /// No description provided for @feedback_value.
+  ///
+  /// In en, this message translates to:
+  /// **'A one-minute questionnaire'**
+  String get feedback_value;
+
   /// No description provided for @no_notification_permission.
   ///
   /// In en, this message translates to:

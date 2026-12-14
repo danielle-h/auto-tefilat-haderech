@@ -173,6 +173,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedback_dismiss => 'No thanks';
 
   @override
+  String get feedback_title => 'Feedback and beta testing';
+
+  @override
+  String get feedback_value => 'A one-minute questionnaire';
+
+  @override
   String get no_notification_permission =>
       'No notification will be shown when prayer is recited. You can enable permissions later in Settings.';
 }

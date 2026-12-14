@@ -169,6 +169,12 @@ class AppLocalizationsHe extends AppLocalizations {
   String get feedback_dismiss => 'לא תודה';
 
   @override
+  String get feedback_title => 'משוב והצטרפות לבודקים';
+
+  @override
+  String get feedback_value => 'שאלון של דקה';
+
+  @override
   String get no_notification_permission =>
       'לא תוצג התראה כאשר התפילה תיאמר. ניתן להפעיל הרשאות מאוחר יותר דרך ההגדרות.';
 }

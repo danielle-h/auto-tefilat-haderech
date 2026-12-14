@@ -10,9 +10,9 @@ import 'package:settings_ui/settings_ui.dart';
 import 'package:tefilat_haderech/constants.dart';
 import 'package:tefilat_haderech/l10n/app_localizations.dart';
 import 'package:tefilat_haderech/model/app_model_notifier.dart';
+import 'package:tefilat_haderech/services/review_prompt.dart';
 import 'package:tefilat_haderech/styles.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -243,6 +243,19 @@ class _SettingsPageState extends State<SettingsPage> {
                   title: Text(AppLocalizations.of(context)!.contact_me),
                   value: Text(AppLocalizations.of(context)!.app_contact),
                   onPressed: (context) => _email(context),
+                ),
+                // The feedback form, also for people who dismissed the
+                // one-time banner and changed their mind (#18).
+                SettingsTile(
+                  leading: const Icon(Icons.feedback_outlined),
+                  title: Text(AppLocalizations.of(context)!.feedback_title),
+                  value: Text(AppLocalizations.of(context)!.feedback_value),
+                  onPressed: (context) {
+                    ReviewPrompt.feedbackDone();
+                    _open(Localizations.localeOf(context).languageCode == "he"
+                        ? Constants.feedbackFormHe
+                        : Constants.feedbackFormEn);
+                  },
                 ),
                 SettingsTile(
                   leading: const Icon(Icons.star),
