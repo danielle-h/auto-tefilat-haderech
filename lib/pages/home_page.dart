@@ -176,6 +176,9 @@ class _HomePageState extends State<HomePage>
         audioService.player.processingStateStream.listen((state) {
       if (state == ProcessingState.completed) {
         ReviewPrompt.playedNow();
+        // just_audio still reports "playing" after the end, which left the
+        // button on "Stop": stop the player so it goes back to "Recite now".
+        stop();
       }
     });
     await checkForAlarms();
