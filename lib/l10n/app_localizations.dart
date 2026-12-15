@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @app_title.
   ///
   /// In en, this message translates to:
-  /// **'Tefilat haderech'**
+  /// **'Traveler\'s Prayer'**
   String get app_title;
 
   /// No description provided for @home_page_title.
@@ -335,7 +335,7 @@ abstract class AppLocalizations {
   /// No description provided for @notification_title.
   ///
   /// In en, this message translates to:
-  /// **'Auto-Tefilat HaDerech'**
+  /// **'Traveler\'s Prayer'**
   String get notification_title;
 
   /// No description provided for @notification_body.

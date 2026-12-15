@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get app_title => 'Tefilat haderech';
+  String get app_title => 'Traveler\'s Prayer';
 
   @override
   String get home_page_title => 'Tefilat haderech - Ashkenaz';
@@ -133,7 +133,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get thank_you => 'Thank you!';
 
   @override
-  String get notification_title => 'Auto-Tefilat HaDerech';
+  String get notification_title => 'Traveler\'s Prayer';
 
   @override
   String get notification_body => 'Tap to view';

@@ -130,7 +130,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get thank_you => 'תודה רבה!';
 
   @override
-  String get notification_title => 'תפילת דרך אוטומטית';
+  String get notification_title => 'תפילת הדרך';
 
   @override
   String get notification_body => 'לחצו לצפייה';

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Installed app name on the home screen and in the notification.
+         Voice assistants match this name, so keep it the same as the
+         notification title in lib/l10n. -->
+    <string name="app_name">Traveler\'s Prayer</string>
+</resources>
