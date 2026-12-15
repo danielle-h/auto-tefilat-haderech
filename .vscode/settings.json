@@ -1,4 +1,9 @@
 {
-  "cSpell.words": ["haderech", "tefilat", "תפילת"],
-  "java.configuration.updateBuildConfiguration": "automatic"
+  "cSpell.words": [
+    "haderech",
+    "tefilat",
+    "תפילת"
+  ],
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "dart.flutterSdkPath": ".fvm/versions/3.50.3"
 }

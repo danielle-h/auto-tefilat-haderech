@@ -29,22 +29,24 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   alarm: ^5.15.0
-  cupertino_icons: ^1.0.2
+  cupertino_icons: ^2.0.0
+  cupertino_ui: ^1.1.8
   file_picker: ^13.4.1
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
   in_app_review: ^2.0.10
-  in_app_update: ^4.2.5
+  in_app_update: ^5.0.0
   intl: any
   just_audio: ^0.10.6
+  material_ui: ^1.14.0
   package_info_plus: ^10.2.2
   path_provider: ^2.1.1
-  permission_handler: ^12.0.1
+  permission_handler: ^13.1.1
   provider: ^6.1.1
-  sentry_flutter: ^9.0.0
-  settings_ui: ^2.0.2
+  sentry_flutter: ^10.8.0
+  settings_ui: ^4.0.2
   shared_preferences: ^2.2.2
   url_launcher: ^6.2.2
 

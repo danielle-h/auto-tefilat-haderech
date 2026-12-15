@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
@@ -66,6 +66,9 @@ class _SettingsPageState extends State<SettingsPage> {
     // No SafeArea around the Scaffold: in full-screen mode it left a
     // black strip above the app bar. The app bar handles the top itself.
     return Scaffold(
+      // settings_ui 4 paints its page in surfaceContainer. Use the same color
+      // behind the navigation bar, below the SafeArea.
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.settings),
       ),
