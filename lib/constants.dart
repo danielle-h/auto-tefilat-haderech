@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:tefilat_haderech/l10n/app_localizations.dart';
 
 class Constants {
+  // How long the notification's Snooze button puts the recitation off.
+  static const Duration snoozeDuration = Duration(minutes: 3);
+
   //keys
   static String firstTimeUse = "firstTimeUse";
   static String prayerVersion = "prayerVersion";

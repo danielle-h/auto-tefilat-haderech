@@ -21,6 +21,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get stop => 'לעצור';
 
   @override
+  String get snooze => 'נודניק';
+
+  @override
   String get not_return_today => 'לא חוזרים היום';
 
   @override

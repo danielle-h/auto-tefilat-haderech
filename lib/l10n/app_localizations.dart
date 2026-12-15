@@ -122,6 +122,12 @@ abstract class AppLocalizations {
   /// **'Stop'**
   String get stop;
 
+  /// No description provided for @snooze.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze'**
+  String get snooze;
+
   /// No description provided for @not_return_today.
   ///
   /// In en, this message translates to:

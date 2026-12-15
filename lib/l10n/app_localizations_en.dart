@@ -21,6 +21,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stop => 'Stop';
 
   @override
+  String get snooze => 'Snooze';
+
+  @override
   String get not_return_today => 'Not returning today';
 
   @override

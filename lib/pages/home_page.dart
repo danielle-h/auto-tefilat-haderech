@@ -520,6 +520,10 @@ class _HomePageState extends State<HomePage>
                                           : '${Constants.assetPath}$filename',
                                   loopAudio: false,
                                   vibrate: false,
+                                  // For someone on a phone call when the
+                                  // recitation starts.
+                                  androidSnoozeDuration:
+                                      Constants.snoozeDuration,
                                   volumeSettings: VolumeSettings.fixed(
                                     volume: parameters.volume,
                                     volumeEnforced: false,
@@ -531,6 +535,8 @@ class _HomePageState extends State<HomePage>
                                         .notification_body,
                                     stopButton:
                                         AppLocalizations.of(context)!.stop,
+                                    androidSnoozeButton:
+                                        AppLocalizations.of(context)!.snooze,
                                     icon: 'notification_icon',
                                     // icon and iconColor optional
                                   ),
