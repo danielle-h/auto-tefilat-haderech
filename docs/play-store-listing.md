@@ -30,7 +30,7 @@ Features
 • Choose the volume of the recitation
 • Hebrew and English, light and dark mode
 
-No ads, and the app does not collect any information.
+No ads and no personal information. If the app crashes, it sends an anonymous crash report so I can fix it.
 
 The app is open source: https://github.com/danielle-h/auto-tefilat-haderech
 
@@ -67,7 +67,7 @@ Have a safe trip :)
 • בחירת עוצמת ההשמעה
 • עברית ואנגלית, מצב בהיר ומצב כהה
 
-באפליקציה אין פרסומות והיא לא אוספת שום מידע.
+באפליקציה אין פרסומות והיא לא אוספת מידע אישי. אם האפליקציה קורסת, היא שולחת דיווח קריסה אנונימי כדי שאוכל לתקן.
 
 הקוד פתוח ואפשר למצוא אותו בגיטהאב: https://github.com/danielle-h/auto-tefilat-haderech
 

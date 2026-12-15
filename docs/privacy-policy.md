@@ -2,13 +2,14 @@
 
 *Last updated: December 2026*
 
-This policy covers the Android app "Tefilat HaDerech" ("תפילת הדרך אוטומטית"), made by Danielle Honigstein of Honey & Stone. It explains what information the app uses, where it goes, and what you can do about it.
+This policy covers the Android app "Traveler's Prayer" ("תפילת הדרך", Tefilat HaDerech), made by Danielle Honigstein of Honey & Stone. It explains what information the app uses, where it goes, and what you can do about it.
 
 ## In short
 
 - The app has no account, no ads and no analytics.
 - Your settings and recordings stay on your phone.
-- The only information that reaches me is what you choose to send: an email, or answers to the optional feedback form.
+- If the app crashes or hits an error, it sends me a crash report with technical details only. It doesn't include who you are or your files.
+- Apart from crash reports, the only information that reaches me is what you choose to send: an email, or answers to the optional feedback form.
 
 ## What stays on your phone
 
@@ -19,7 +20,7 @@ The app saves these on your phone only:
 - A copy of a recording you chose to upload, if you did.
 - How often you've used the app, and when it last asked for feedback or a rating, so it doesn't ask too often.
 
-None of this is sent anywhere. Uninstalling the app deletes it.
+None of this is sent anywhere, except as described under Crash reports. Uninstalling the app deletes it.
 
 ## Permissions
 
@@ -59,19 +60,35 @@ The app has links to other sites: my websites, the app's source code on GitHub, 
 
 ## Sharing your information
 
-I don't sell your information. I don't share it with anyone, except as described above, if you ask me to, or if the law requires it.
+I don't sell your information. I don't share it with anyone, except as described above (Google Play, Google Forms and Sentry), if you ask me to, or if the law requires it.
 
 ## Children
 
-The app itself doesn't collect information from anyone, including children. The feedback form is optional and is not meant for children under 13.
+The app itself doesn't collect personal information from anyone, including children. Crash reports contain only technical details, as described above. The feedback form is optional and is not meant for children under 13.
 
 ## Changes to this policy
 
 If the app starts using information in a new way, I'll update this policy before releasing that version, and change the date at the top.
 
+## Crash reports
+
+Since version 1.8.0, when the app crashes or hits an error, it sends a crash report to Sentry, a service that collects error reports for developers. I use the reports only to find and fix problems.
+
+A crash report contains:
+
+- What went wrong: the error message and where in the app's code it happened.
+- The app version, the phone model, the Android version and the app's language.
+- The last few things the app did before the error, such as opening a screen.
+
+A crash report does not contain your name, an account, an advertising ID, your location, your recordings or the names of your files. File locations on your phone are removed before the report is sent. Reports are not linked to you or to each other, and are not used for tracking or advertising.
+
+Sentry stores the reports for me in the European Union and keeps them for 30 days. Sentry has its own [privacy policy](https://sentry.io/privacy/).
+
+Google Play may also show me anonymous crash statistics, if you allowed your phone to share them with app developers.
+
 ## Problems with the app
 
-The app doesn't report crashes or errors to me. Google Play may show me anonymous crash statistics, if you allowed your phone to share them with app developers. If something doesn't work, please tell me by email or [open an issue on GitHub](https://github.com/danielle-h/auto-tefilat-haderech/issues).
+If something doesn't work, please tell me by email or [open an issue on GitHub](https://github.com/danielle-h/auto-tefilat-haderech/issues).
 
 ## Contact
 

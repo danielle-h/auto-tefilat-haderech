@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:tefilat_haderech/constants.dart';
 import 'package:tefilat_haderech/l10n/app_localizations.dart';
 import 'package:tefilat_haderech/model/app_model_notifier.dart';
+import 'package:tefilat_haderech/services/crash_reporting.dart';
 import 'package:tefilat_haderech/services/audio_service_singleton.dart';
 import 'pages/home_page.dart';
 
@@ -14,8 +15,8 @@ void main() async {
   // Show the status bar (clock, battery) and draw behind it, as Android 15+
   // does anyway. Full-screen mode left an empty strip at the top.
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  runApp(ChangeNotifierProvider(
-      create: (context) => AppModelProvider(), child: const MyApp()));
+  await CrashReporting.init(() => runApp(ChangeNotifierProvider(
+      create: (context) => AppModelProvider(), child: const MyApp())));
 }
 
 class MyApp extends StatelessWidget {
