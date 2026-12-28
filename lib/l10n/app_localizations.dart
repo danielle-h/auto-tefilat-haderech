@@ -347,6 +347,12 @@ abstract class AppLocalizations {
   /// **'Tap to view'**
   String get notification_body;
 
+  /// No description provided for @missed_because_of_call.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recited, because you were on a call for over an hour. Tap to open the app.'**
+  String get missed_because_of_call;
+
   /// No description provided for @no_permission.
   ///
   /// In en, this message translates to:

@@ -16,7 +16,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.8.0+18
+version: 1.8.0+19
 
 environment:
   sdk: ">=3.0.6 <4.0.0"
@@ -28,7 +28,10 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-  alarm: ^5.15.0
+  # Our copy of alarm 5.15.0, which also waits for phone calls to end. See
+  # packages/alarm/CHANGES.md before updating it.
+  alarm:
+    path: packages/alarm
   cupertino_icons: ^2.0.0
   cupertino_ui: ^1.1.8
   file_picker: ^13.4.1

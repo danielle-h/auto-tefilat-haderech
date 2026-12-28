@@ -139,6 +139,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get notification_body => 'לחצו לצפייה';
 
   @override
+  String get missed_because_of_call =>
+      'התפילה לא הושמעה כי הייתם בשיחה יותר משעה. לחצו לפתיחת האפליקציה.';
+
+  @override
   String get no_permission => 'הרשאה לא ניתנה, תפילה לא נקבעה';
 
   @override

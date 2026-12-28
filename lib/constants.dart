@@ -5,6 +5,9 @@ class Constants {
   // How long the notification's Snooze button puts the recitation off.
   static const Duration snoozeDuration = Duration(minutes: 3);
 
+  // Read by packages/alarm (CallDeferral.kt): keep the names the same.
+  static const String missedBecauseOfCallKey = "missed_because_of_call";
+
   //keys
   static String firstTimeUse = "firstTimeUse";
   static String prayerVersion = "prayerVersion";

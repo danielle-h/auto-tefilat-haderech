@@ -54,6 +54,7 @@
   "thank_you": "Thank you!",
   "notification_title": "Traveler's Prayer",
   "notification_body": "Tap to view",
+  "missed_because_of_call": "Not recited, because you were on a call for over an hour. Tap to open the app.",
   "no_permission": "Permission not granted, setting alarm failed",
   "rate_app": "Rate and review in the app store",
   "app_contact": "Questions? Problems? Suggestions?",

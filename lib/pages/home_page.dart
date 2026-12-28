@@ -520,8 +520,8 @@ class _HomePageState extends State<HomePage>
                                           : '${Constants.assetPath}$filename',
                                   loopAudio: false,
                                   vibrate: false,
-                                  // For someone on a phone call when the
-                                  // recitation starts.
+                                  // For interruptions other than phone calls,
+                                  // which packages/alarm waits for by itself.
                                   androidSnoozeDuration:
                                       Constants.snoozeDuration,
                                   volumeSettings: VolumeSettings.fixed(
@@ -541,6 +541,12 @@ class _HomePageState extends State<HomePage>
                                     // icon and iconColor optional
                                   ),
                                 );
+                                // Shown by packages/alarm if a call outlasts
+                                // the wait, in the app's language.
+                                final missedText = AppLocalizations.of(context)!
+                                    .missed_because_of_call;
+                                final prefs =
+                                    await SharedPreferences.getInstance();
                                 //verify permissions
                                 bool gotPermission =
                                     await checkAndroidScheduleExactAlarmPermission();
@@ -556,6 +562,9 @@ class _HomePageState extends State<HomePage>
                                                   .no_permission)));
                                   return;
                                 }
+                                await prefs.setString(
+                                    Constants.missedBecauseOfCallKey,
+                                    missedText);
                                 // Work out the time only now: the user may have
                                 // spent minutes in Android's permission screen,
                                 // and the recitation must never come early.

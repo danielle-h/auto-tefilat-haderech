@@ -142,6 +142,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notification_body => 'Tap to view';
 
   @override
+  String get missed_because_of_call =>
+      'Not recited, because you were on a call for over an hour. Tap to open the app.';
+
+  @override
   String get no_permission => 'Permission not granted, setting alarm failed';
 
   @override
