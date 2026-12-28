@@ -8,7 +8,7 @@ This policy covers the Android app "Traveler's Prayer" ("תפילת הדרך", T
 
 - The app has no account, no ads and no analytics.
 - Your settings and recordings stay on your phone.
-- If the app crashes or hits an error, it sends me a crash report with technical details only. It doesn't include who you are or your files.
+- If the app crashes or hits an error, it sends me a crash report with technical details only.
 - Apart from crash reports, the only information that reaches me is what you choose to send: an email, or answers to the optional feedback form.
 
 ## What stays on your phone
@@ -26,7 +26,7 @@ None of this is sent anywhere, except as described under Crash reports. Uninstal
 
 The app asks for these permissions only to do its job:
 
-- **Notifications**: to show the notification with a Stop button while the prayer plays.
+- **Notifications**: to show the notification with Stop and Snooze buttons while the prayer plays.
 - **Alarms and reminders**: to play the prayer at the exact time you set.
 - **Run after restart**: to keep your scheduled recitation if the phone restarts.
 - **Background playback and Do Not Disturb**: so the prayer plays on time even when the phone is locked or on Do Not Disturb.
@@ -60,11 +60,11 @@ The app has links to other sites: my websites, the app's source code on GitHub, 
 
 ## Sharing your information
 
-I don't sell your information. I don't share it with anyone, except as described above (Google Play, Google Forms and Sentry), if you ask me to, or if the law requires it.
+I don't sell your information. I don't share it with anyone, except as described in this policy (Google Play, Google Forms and Sentry), if you ask me to, or if the law requires it.
 
 ## Children
 
-The app itself doesn't collect personal information from anyone, including children. Crash reports contain only technical details, as described above. The feedback form is optional and is not meant for children under 13.
+The app itself doesn't ask anyone, including children, for personal information. Crash reports contain only technical details, as described under Crash reports. The feedback form is optional and is not meant for children under 13.
 
 ## Changes to this policy
 
@@ -76,11 +76,12 @@ Since version 1.8.0, when the app crashes or hits an error, it sends a crash rep
 
 A crash report contains:
 
-- What went wrong: the error message and where in the app's code it happened.
-- The app version, the phone model, the Android version and the app's language.
+- What went wrong: the error message and where in the code it happened.
+- The app version, and technical details about the phone, such as its model, Android version and language.
 - The last few things the app did before the error, such as opening a screen.
+- Sometimes, a random ID created on your phone for this app. It lets me see that several reports came from the same phone, but it doesn't tell me who you are. Uninstalling the app deletes it from your phone.
 
-A crash report does not contain your name, an account, an advertising ID, your location, your recordings or the names of your files. File locations on your phone are removed before the report is sent. Reports are not linked to you or to each other, and are not used for tracking or advertising.
+A crash report does not contain your name, an account, an advertising ID or your recordings. The app removes file locations from the errors it reports. Some crashes in Android's own code are sent without this step, so in rare cases a report could include a file location.
 
 Sentry stores the reports for me in the European Union and keeps them for 30 days. Sentry has its own [privacy policy](https://sentry.io/privacy/).
 
